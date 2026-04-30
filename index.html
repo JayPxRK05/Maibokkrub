@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ความลับครับ😛</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* สไตล์เดิมที่คงไว้ */
+        body { font-family: 'Kanit', sans-serif; background-color: #fce4ec; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; text-align: center; }
+        .container { background-color: rgba(255, 255, 255, 0.7); padding: 40px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 90%; width: 500px; }
+        img.cat-gif { width: 180px; height: 180px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; }
+        h1 { color: #d81b60; font-size: 24px; margin-bottom: 10px; }
+        p { color: #555; font-size: 16px; margin-bottom: 30px; line-height: 1.5; }
+        .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        button { font-family: 'Kanit', sans-serif; font-size: 16px; padding: 10px 20px; border: none; border-radius: 30px; cursor: pointer; transition: 0.3s; font-weight: 500; }
+        .btn-yes { background-color: #f48fb1; color: white; box-shadow: 0 4px 6px rgba(244, 143, 177, 0.4); }
+        .btn-no { background-color: #e57373; color: white; box-shadow: 0 4px 6px rgba(229, 115, 115, 0.4); }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="our-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="main-container">
+        <img src="https://media.tenor.com/KiVj7oEPoZcAAAAj/dudu-glass-cute.gif" alt="cute cat" class="cat-gif" id="image">
+        
+        <h1 id="title">เด็กแสบกดเข้ามาแล้วหรอครับ ?</h1>
+        <p id="desc">อยากรู้ไหมครับว่าข้างในมีอะไร ? (ก่อนกดเบาเสียงด้วยนะครับ) </p>
+        
+        <div class="btn-group" id="buttons">
+            <button class="btn-yes" id="btn-yes">✔️ อยาก</button>
+            <button class="btn-no" id="btn-no">❌ ไม่อยาก</button>
+        </div>
+    </div>
+
+    <script>
+        const steps = [
+            { title: "ไม่อยากรู้จริงหรอครับ", desc: "แบร่ๆ", yesText: "✔️ กดอันนี้ได้นะค้าบ", noText: "❌ หรือจะใจแข็งกดอันนี้ดี" },
+            { title: "เอาไงดีจะเลือกทางไหนดีน้า", desc: "ลุ้นๆ", yesText: "✔️ อยากรู้ไวๆกดอันนี้เล๊ยย", noText: "❌ ใจแข็งอยู่" },
+            { title: "จะไม่กดอีกปุ่มดูหรอครับ", desc: "ยังไงดีน้าาา", yesText: "✔️ โอเค...", noText: "❌ ยัง!!!" },
+            { title: "กดมาถึงตรงนี้เลยหรอครับ ?", desc: "แต่คงมาได้เท่านี้ครับฮ่าๆ", yesText: "✔️ แบร่ๆสุดท้ายก็ต้องกดสินะครับ", noText: "❌ ฮ่าๆ ไม่มีทางเลือกอื่นหรอกครับ" }
+        ];
+
+        let currentStep = 0;
+        const audio = document.getElementById("bg-music");
+        const titleEl = document.getElementById("title");
+        const descEl = document.getElementById("desc");
+        const btnYes = document.getElementById("btn-yes");
+        const btnNo = document.getElementById("btn-no");
+        const buttonsDiv = document.getElementById("buttons");
+        const imageEl = document.getElementById("image");
+
+        function playMusic() {
+            audio.play().catch(error => console.log("รอการคลิกเพื่อเล่นเพลง"));
+        }
+
+        btnNo.addEventListener("click", () => {
+            playMusic(); // เล่นเพลงเมื่อกดปุ่มครั้งแรก
+            if (currentStep < steps.length) {
+                titleEl.innerText = steps[currentStep].title;
+                descEl.innerText = steps[currentStep].desc;
+                btnYes.innerText = steps[currentStep].yesText;
+                btnNo.innerText = steps[currentStep].noText;
+                currentStep++;
+            } else {
+                btnNo.style.position = 'absolute';
+                btnNo.style.left = Math.random() * (window.innerWidth - btnNo.offsetWidth) + 'px';
+                btnNo.style.top = Math.random() * (window.innerHeight - btnNo.offsetHeight) + 'px';
+            }
+        });
+
+        btnYes.addEventListener("click", () => {
+            playMusic(); // เล่นเพลงเมื่อกดปุ่มครั้งแรก
+            
+            imageEl.src = "my-girl.jpg"
+            
+            titleEl.innerText = "ขอบคุณที่มาชอบกันนะครับ ❤️";
+            descEl.innerHTML = "ขอบคุณนะครับเด็กแสบบบ</b>";
+            buttonsDiv.style.display = "none";
+        });
+    </script>
+</body>
+</html>
